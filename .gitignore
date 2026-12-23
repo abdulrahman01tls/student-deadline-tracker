@@ -1,0 +1,13 @@
+# compiled programs
+*.exe
+*.o
+backend/nust_tracker
+backend/output/
+
+# student accounts and deadlines stay on your own computer
+backend/data/*.txt
+
+# secrets
+.env
+
+.vscode/

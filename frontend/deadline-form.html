@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Deadline - NUST Tracker</title>
+  <style>
+    /* ---------- General ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #1a1a1a; background: #ffffff; min-width: 1200px; }
+    a { color: #1f5fa8; font-weight: bold; text-decoration: none; }
+
+    /* ---------- Top bar ---------- */
+    .topbar { height: 60px; background: #1f5fa8; color: #ffffff; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: bold; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; background: #ffffff; }
+    .userinfo { font-size: 13px; }
+    .userinfo a { color: #ffffff; }
+
+    /* ---------- Left menu + content area ---------- */
+    .layout { display: flex; min-height: calc(100vh - 60px); }
+    .sidebar { width: 220px; background: #f2f4f7; border-right: 1px solid #d0d5dd; padding-top: 10px; }
+    .sidebar a { display: block; padding: 14px 24px; color: #1a1a1a; font-weight: normal; font-size: 14px; }
+    .sidebar a.active { background: #1f5fa8; color: #ffffff; font-weight: bold; }
+    .content { flex: 1; padding: 24px 30px 40px 30px; }
+    .content h1 { font-size: 26px; margin-bottom: 6px; }
+    .subtitle { color: #6e7682; margin-bottom: 22px; }
+    h2 { font-size: 18px; margin-bottom: 14px; }
+    .header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+
+    /* ---------- Login / Register pages ---------- */
+    .auth-page { background: #f2f4f7; }
+    .auth-wrap { display: flex; justify-content: center; padding: 30px 0; }
+    .auth-card { background: #ffffff; border: 2px solid #d0d5dd; border-radius: 8px; padding: 32px 40px; width: 440px; }
+    .auth-card.wide { width: 760px; }
+    .auth-card .logo { display: block; width: 84px; height: 84px; margin: 0 auto 14px auto; }
+    .auth-card h1 { text-align: center; font-size: 24px; margin-bottom: 6px; }
+    .auth-card .subtitle { text-align: center; margin-bottom: 22px; }
+    .auth-link { text-align: center; margin-top: 20px; }
+
+    /* ---------- Forms ---------- */
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 6px; }
+    input[type="text"], input[type="password"], input[type="email"], select, textarea {
+      width: 100%; padding: 11px 10px; font-size: 14px; font-family: Arial, Helvetica, sans-serif;
+      border: 1px solid #6e7682; border-radius: 3px; background: #ffffff; color: #1a1a1a; }
+    textarea { height: 110px; resize: none; }
+    .form-row { display: flex; gap: 40px; }
+    .form-row .form-group { flex: 1; }
+    .note { color: #6e7682; margin: 4px 0 18px 0; }
+    .card { background: #ffffff; border: 2px solid #d0d5dd; border-radius: 6px; padding: 22px 24px; }
+
+    /* ---------- Buttons ---------- */
+    .btn { display: inline-block; padding: 12px 22px; font-size: 14px; font-weight: bold; font-family: Arial, Helvetica, sans-serif;
+      color: #ffffff; background: #1f5fa8; border: 1px solid #1f5fa8; border-radius: 4px; cursor: pointer; }
+    .btn-outline { color: #1f5fa8; background: #ffffff; }
+    .btn-full { width: 100%; padding: 14px; font-size: 16px; }
+    .btn-small { padding: 6px 14px; font-size: 12px; }
+
+    /* ---------- Tables ---------- */
+    table.data { width: 100%; border-collapse: collapse; }
+    table.data th { background: #1f5fa8; color: #ffffff; text-align: left; padding: 12px 10px; font-size: 13px; }
+    table.data td { padding: 12px 10px; border: 1px solid #d0d5dd; font-size: 13px; }
+    table.data tr:nth-child(even) td { background: #f2f4f7; }
+    table.data td .btn { margin-right: 6px; }
+
+    /* ---------- Dashboard summary boxes ---------- */
+    .stats { display: flex; gap: 20px; margin-bottom: 30px; }
+    .stat { flex: 1; background: #ffffff; border: 2px solid #d0d5dd; border-left: 6px solid #1f5fa8; border-radius: 6px; padding: 16px 20px; }
+    .stat .number { font-size: 34px; font-weight: bold; color: #1f5fa8; margin-bottom: 6px; }
+    .stat .label { font-weight: bold; }
+
+    /* ---------- Two column layout (subjects page) ---------- */
+    .two-col { display: flex; gap: 30px; align-items: flex-start; }
+    .two-col .left { width: 360px; }
+    .two-col .right { flex: 1; }
+
+    /* ---------- Calendar ---------- */
+    .month-nav { display: flex; align-items: center; gap: 10px; }
+    .month-title { padding: 11px 22px; font-weight: bold; background: #f2f4f7; border: 1px solid #d0d5dd; border-radius: 4px; }
+    table.calendar { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    table.calendar th { background: #1f5fa8; color: #ffffff; padding: 10px; font-size: 13px; }
+    table.calendar td { height: 96px; vertical-align: top; padding: 6px; border: 1px solid #d0d5dd; font-weight: bold; font-size: 12px; }
+    .event { display: block; margin-top: 12px; padding: 7px 6px; font-size: 11px; border-radius: 3px; background: #d6e4f5; color: #1f5fa8; }
+    .event.shared { background: #1a1a1a; color: #ffffff; }
+    .legend { margin-top: 14px; font-size: 12px; }
+    .legend span.box { display: inline-block; width: 20px; height: 14px; vertical-align: middle; margin: 0 8px 0 0; background: #d6e4f5; }
+    .legend span.box.shared { background: #1a1a1a; margin-left: 30px; }
+  </style>
+</head>
+<body class="">
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="brand"><img src="images/nust-logo.png" alt="NUST logo"> NUST Tracker</div>
+    <div class="userinfo">Student ID: 2024-0000 &nbsp;|&nbsp; <a href="index.html">Logout</a></div>
+  </div>
+
+  <div class="layout">
+    <!-- Left menu -->
+    <div class="sidebar">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="subjects.html">My Subjects</a>
+      <a href="deadline-form.html" class="active">Add Deadline</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="shared.html">Shared Deadlines</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="content">
+      <h1>Add / Edit Deadline</h1>
+      <p class="subtitle">Enter the details of a quiz, assignment, project, OHT or final exam.</p>
+
+      <div class="card">
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Subject</label>
+              <select><option>Select subject</option><option>Calculus</option><option>Discrete Mathematics</option><option>Quantitative Reasoning</option><option>Programming Fundamentals</option></select>
+            </div>
+            <div class="form-group">
+              <label>Deadline Type</label>
+              <select><option>Select type</option><option>Quiz</option><option>Assignment</option><option>Project</option><option>OHT</option><option>Final Exam</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" placeholder="e.g. Quiz 3">
+            </div>
+            <div class="form-group">
+              <label>Due Date</label>
+              <input type="text" placeholder="DD / MM / YYYY">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <textarea placeholder="Write extra details here (topics, marks, room, etc.)"></textarea>
+          </div>
+          <p class="note">A reminder email will be sent one day before the due date.</p>
+          <button type="button" class="btn">Save Deadline</button>
+          <button type="button" class="btn btn-outline">Cancel</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
