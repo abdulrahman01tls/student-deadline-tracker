@@ -1,4 +1,4 @@
-/* NUST Tracker - academic deadline manager (console application in C)
+/* Student Deadline Tracker - academic deadline manager (console application in C)
    Programming Fundamentals project, NUST PNEC.
    main.c: global data, the Start menu and the Main menu. */
 #include "tracker.h"
@@ -14,7 +14,7 @@ User *currentUser = NULL;                         /* points to the logged-in stu
 
 /* Prints the Start menu and returns the student's choice. */
 int showStartMenu(void) {
-    printf("\n========== NUST TRACKER ==========\n");
+    printf("\n========== STUDENT DEADLINE TRACKER ==========\n");
     printf("1. Register\n2. Login\n0. Exit\n");
     return readInt("Enter your choice: ", 0, 2);
 }
@@ -24,7 +24,7 @@ void showMainMenu(void) {
     int choice;
     do {
         clearScreen();
-        printf("===== NUST TRACKER | Student %s =====\n", currentUser->studentId);
+        printf("===== STUDENT DEADLINE TRACKER | Student %s =====\n", currentUser->studentId);
         showNotifications();                      /* reminder bar */
         printf("\n1. Manage Subjects\n2. Manage Deadlines\n3. Upcoming Deadlines\n");
         printf("4. Calendar View\n5. Shared Deadlines (%d new)\n0. Logout\n", countNewShares());

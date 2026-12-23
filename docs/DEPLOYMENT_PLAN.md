@@ -47,7 +47,7 @@ Row Level Security must be on for every table, so each student can read only the
 
 - Test with two accounts that one cannot see the other's data.
 - Never put the Supabase `service_role` key in the pages or this repository.
-- Ask NUST before using its name and logo publicly, or use our own.
+- Do not use the NUST name or logo as if this were an official university app.
 - Export a backup of the database regularly.
 
 ## Later

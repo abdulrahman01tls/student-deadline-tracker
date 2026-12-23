@@ -1,8 +1,8 @@
-# NUST Tracker
+# Student Deadline Tracker
 
 A deadline tracker for university students. Add your subjects, record quizzes, assignments, projects, OHTs and finals, see what is due next, and share a deadline with a classmate who missed class.
 
-Built by first-year BS Computer Science students at NUST PNEC. This is a student project, not an official NUST product.
+Built by first-year BS Computer Science students at NUST PNEC as a course project. It is not an official NUST product.
 
 ## Current status
 
@@ -30,10 +30,10 @@ You need `gcc` (MinGW on Windows).
 
 ```
 cd backend
-gcc *.c -o nust_tracker
+gcc *.c -o deadline_tracker
 ```
 
-Then run `.\nust_tracker.exe` on Windows or `./nust_tracker` on Linux and Mac. Run it from inside `backend`, so it can find the `data` folder.
+Then run `.\deadline_tracker.exe` on Windows or `./deadline_tracker` on Linux and Mac. Run it from inside `backend`, so it can find the `data` folder.
 
 > Passwords are only hidden with a Caesar shift, which we used as a course exercise. It is not secure, so do not use a real password.
 

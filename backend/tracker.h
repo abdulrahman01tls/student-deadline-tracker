@@ -1,4 +1,4 @@
-/* tracker.h - structures, constants and function prototypes for NUST Tracker */
+/* tracker.h - structures, constants and function prototypes for Student Deadline Tracker */
 #ifndef TRACKER_H
 #define TRACKER_H
 
